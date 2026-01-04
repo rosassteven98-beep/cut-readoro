@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readoro Cut</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <i data-lucide="scissors" style="color:var(--primary)"></i>
+                Readoro <span style="font-weight:300; color:white">Cut</span>
+            </div>
+            <div style="display:flex; gap:8px">
+                <button class="btn btn-primary btn-sm" id="btn-install" style="display:none">
+                    <i data-lucide="download"></i> Instalar
+                </button>
+                <button class="btn btn-secondary btn-sm" id="btn-settings">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area (Scrollable) -->
+        <div class="content-scroll">
+
+            <!-- SECTION 1: PANELS (Cuts) -->
+            <div class="accordion-group">
+                <div class="accordion-header" onclick="toggleAccordion('panel-cuts')">
+                    <div style="display:flex; align-items:center; gap:8px">
+                        <i data-lucide="layout-grid" size="18"></i>
+                        <span>Paneles (Cortes)</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                </div>
+                <div class="accordion-body" id="panel-cuts">
+                    <!-- Table Header -->
+                    <div class="table-row table-header">
+                        <div class="col-dim">Largo</div>
+                        <div class="col-dim">Ancho</div>
+                        <div class="col-qty">Cant.</div>
+                        <div class="col-act"></div>
+                    </div>
+
+                    <!-- List of Cuts -->
+                    <div id="cuts-list">
+                        <!-- Javascript populates this -->
+                    </div>
+
+                    <!-- Add New Row -->
+                    <div class="table-row add-new-row">
+                        <input type="number" id="new-cut-w" placeholder="Largo" class="input-naked">
+                        <input type="number" id="new-cut-h" placeholder="Ancho" class="input-naked">
+                        <input type="number" id="new-cut-qty" value="1" class="input-naked center">
+                        <button class="btn-icon-add" id="btn-add-cut"><i data-lucide="plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: INVENTORY (Stock) -->
+            <div class="accordion-group">
+                <div class="accordion-header" onclick="toggleAccordion('panel-stock')">
+                    <div style="display:flex; align-items:center; gap:8px">
+                        <i data-lucide="layers" size="18"></i>
+                        <span>Hojas en Inventario</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                </div>
+                <div class="accordion-body" id="panel-stock">
+                    <div class="table-row table-header">
+                        <div class="col-dim">Largo</div>
+                        <div class="col-dim">Ancho</div>
+                        <div class="col-qty">Cant.</div>
+                        <div class="col-price">Precio</div>
+                        <div class="col-act"></div>
+                    </div>
+
+                    <div id="stock-list">
+                        <!-- Javascript populates this -->
+                    </div>
+
+                    <div class="table-row add-new-row">
+                        <input type="number" id="new-stock-w" placeholder="Largo" class="input-naked">
+                        <input type="number" id="new-stock-h" placeholder="Ancho" class="input-naked">
+                        <input type="number" id="new-stock-qty" value="1" class="input-naked center">
+                        <input type="number" id="new-stock-price" placeholder="$" class="input-naked center">
+                        <button class="btn-icon-add" id="btn-add-stock"><i data-lucide="plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: OPTIONS -->
+            <div class="accordion-group">
+                <div class="accordion-header" onclick="toggleAccordion('panel-options')">
+                    <div style="display:flex; align-items:center; gap:8px">
+                        <i data-lucide="sliders-horizontal" size="18"></i>
+                        <span>Opciones</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="acc-icon"></i>
+                </div>
+                <div class="accordion-body" id="panel-options" style="display:none"> <!-- Default closed -->
+                    <div style="padding:15px; display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+                        <div class="input-group">
+                            <label>Grosor Sierra (Kerf) mm</label>
+                            <input type="number" id="opt-kerf" value="3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS VISUALIZER -->
+            <div class="results-area" id="results-area">
+                <div class="section-label">Esquemas de Corte</div>
+                <div id="visualizer-container">
+                    <div class="empty-state">
+                        Presiona <i data-lucide="play-circle" style="vertical-align:middle"></i> para calcular
+                    </div>
+                </div>
+            </div>
+
+            <!-- GLOBAL STATS (Bottom Sheet style) -->
+            <div class="stats-panel">
+                <div class="stats-header">Estadísticas Globales</div>
+                <div class="stats-grid">
+                    <div>Tableros: <span id="val-sheets" class="highlight">0</span></div>
+                    <div>Área Útil: <span id="val-util" class="highlight">0%</span></div>
+                    <div>Costo Total: <span id="val-cost" class="highlight">$0</span></div>
+                    <div>Desperdicio: <span id="val-waste" class="alert">$0</span></div>
+                </div>
+            </div>
+
+            <!-- S P A C E R for scrolling -->
+            <div style="height:100px"></div>
+
+        </div>
+
+        <!-- Floating Action Button -->
+        <button class="fab-main" id="btn-optimize">
+            <i data-lucide="play" fill="white"></i>
+        </button>
+
+    </div>
+
+    <script src="js/packer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Simple Accordion Logic
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = el.previousElementSibling.querySelector('.acc-icon');
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                el.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+
+</html>

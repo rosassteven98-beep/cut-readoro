@@ -1,0 +1,15 @@
+{
+  "name": "Readoro Cut",
+  "short_name": "Readoro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f11",
+  "theme_color": "#00e5ff",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
